@@ -42,15 +42,20 @@ Note: all integers are `0x`-prefixed, hex-encoded strings.
 
 #### Subformat: genesis
 
-The keys in genesis specify the according fields in the chain's genesis block. All are hex-encoded, `0x` prefixed. The fields required are:
+The keys in genesis specify the according fields in the chain's genesis block. All (except allocation-related) are hex-encoded, `0x` prefixed. The fields required are:
 
-- `seal`
-- `difficulty`
-- `author`
+- `nonce`
 - `timestamp`
 - `parentHash`
 - `extraData`
 - `gasLimit`
+- `difficulty`
+- `mixhash`
+- `coinbase`
+
+Optionaly, one of following fields may be specified:
+- 'alloc' - defines account allocation - this object maps from address to (40-nibble strings without the `0x` prefix) to objects containing exactly one field - `balance`
+- 'alloc_file' - path to a CSV file with account allocation mapping in form: `addres,value`
 
 #### Subformat: accounts
 
